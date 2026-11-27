@@ -21,13 +21,11 @@ kernel: $(BIN_DIR)/kernel.bin
 $(BIN_DIR)/bootloader.bin: bootloader/boot.asm
 	$(ASM) bootloader/boot.asm -f bin -o $(BIN_DIR)/bootloader.bin
 
-<<<<<<< HEAD
 $(BIN_DIR)/kernel.bin: $(SRC_DIR)/kernel.asm
 	$(ASM) $(SRC_DIR)/main.asm -f bin -o $(BIN_DIR)/kernel.bin
-=======
+
 $(BIN_DIR)/kernel.bin: $(SRC_DIR)/main.asm
 	$(ASM) $(SRC_DIR)/main.asm -f bin -o $(BIN_DIR)/kernel.bin
 
 clean:
 	rm -rf bin/*.img bin/*.bin
->>>>>>> d94538b (Added better hard disk booting)

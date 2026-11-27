@@ -1,0 +1,28 @@
+name: Format outshell 
+# Only python and 'C' files get formatted becasue I am yet to find a formatter for asm.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      name: Checkout repo
+      - uses: actions/checkout@v7
+
+      - Setup python:
+        use: actions/setup-pythonv@6
+
+      - name: Install dependencies
+        use: pip3 install -r requirements.txt
+
+      - name: Install clang-format 
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format
+
+      - name: Run clang-format 
+        run: bash ./scripts/format.sh
