@@ -3,10 +3,21 @@ ASM = nasm
 SRC_DIR = src
 BIN_DIR = bin
 
-$(BIN_DIR)/main_floppy.img: $(BIN_DIR)/main.bin
-	cp $(BIN_DIR)/main.bin $(BIN_DIR)/main_floppy.img
-	truncate -s 1440k $(BIN_DIR)/main_floppy.img
+.PHONY: all floppy_image kernel bootloader
 
-$(BIN_DIR)/main.bin: $(SRC_DIR)/main.asm
-	$(ASM) $(SRC_DIR)/main.asm -f bin -o $(BIN_DIR)/main.bin
+floppy_image: $(BIN_DIR)/main_floppy.img
 
+$(BIN_DIR)/main_floppy.img: bootloader kernel
+	dd if=/dev/zero of=$(BIN_DIR)/main_floppy.img bs=512 count=2880
+	mkfs.fat -F 12 -n "NBOS" $(BIN_DIR)/main_floppy.img
+	dd if=$(BIN_DIR)/bootloader.bin of=$(BIN_DIR)/main_floppy.img conv=notrunc
+	mcopy -i $(BIN_DIR)/main_floppy.img $(BIN_DIR)/kernel.bin "::kernel.bin"
+
+bootloader: $(BIN_DIR)/bootloader.bin
+kernel: $(BIN_DIR)/kernel.bin
+
+$(BIN_DIR)/bootloader.bin: bootloader/boot.asm
+	$(ASM) bootloader/boot.asm -f bin -o $(BIN_DIR)/bootloader.bin
+
+$(BIN_DIR)/main.bin: $(SRC_DIR)/kernel.asm
+	$(ASM) $(SRC_DIR)/kernel.asm -f bin -o $(BIN_DIR)/kernel.bin
