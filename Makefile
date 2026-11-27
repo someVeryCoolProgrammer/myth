@@ -1,3 +1,5 @@
+# GPL-3.0 license only. Copyright (c) 2026 someVeryCoolProgrammer.
+
 ASM = nasm
 
 SRC_DIR = src
@@ -19,5 +21,5 @@ kernel: $(BIN_DIR)/kernel.bin
 $(BIN_DIR)/bootloader.bin: bootloader/boot.asm
 	$(ASM) bootloader/boot.asm -f bin -o $(BIN_DIR)/bootloader.bin
 
-$(BIN_DIR)/main.bin: $(SRC_DIR)/kernel.asm
-	$(ASM) $(SRC_DIR)/kernel.asm -f bin -o $(BIN_DIR)/kernel.bin
+$(BIN_DIR)/kernel.bin: $(SRC_DIR)/kernel.asm
+	$(ASM) $(SRC_DIR)/main.asm -f bin -o $(BIN_DIR)/kernel.bin

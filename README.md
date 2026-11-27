@@ -5,18 +5,15 @@ Myth os is a: free, open-source, privacy respecting, easy to use, general purpos
 # Getting started 
 
 ```shell
-# Clone myth:
 git clone --depth 1 https://github.com/someVeryCoolProgrammer/myth.git
 
-# Install qemu and make:
 sudo apt install -y qemu-system make dosfstools mtools
 
-# Make bin directory:
+cd myth
+
 mkdir bin
 
-# Compile myth:
 make
 
-# Run myth:
 qemu-system-x86_64 bin/main_floppy.img
 ```
