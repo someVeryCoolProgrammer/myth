@@ -7,7 +7,7 @@ Myth os is a: free, open-source, privacy respecting, easy to use, general purpos
 ```shell
 git clone --depth 1 https://github.com/someVeryCoolProgrammer/myth.git
 
-sudo apt install -y qemu-system make dosfstools mtools
+sudo apt install -y qemu-system make dosfstools mtools clang-format
 
 cd myth
 

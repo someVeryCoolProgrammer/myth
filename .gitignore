@@ -1,9 +1,14 @@
+# Virtual environment
+.venv/
+venv/
+
 # Object, executable files, or byte code files.
 bin/
 *.pyc
 
 # Cache files.
 **/__pycache__/
+.ruff_cache
 
 # ISO
 *.img

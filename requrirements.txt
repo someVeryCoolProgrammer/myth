@@ -1,0 +1,2 @@
+# Formatter for python code.
+ruff==0.17.6
