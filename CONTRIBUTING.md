@@ -1,12 +1,13 @@
 # outshell's Coding Standards
 
-- Use 4 spaces.
+- Tabs over spaces.
+- Use 8space wide tabs for all source files *.py.
 - Document all functions, somewhat like google style docstrings in python.
 - Avoid nesting should be avoided as much as possible.
 - Try **NOT** to collect any user data where possible.
-- All .md files should be all upder-case. Eg: EXAMPLE_ONE.md. 
-- Use snake case for multi-word names. Eg: char [100]some_string = "My string.";
-
+- All .md files should be all upder-case. Eg: FOO.md. 
+- Use snake case for multi-word names. Eg: int foo_bar = 100; 
+ 
 # Pull Requests
 
 1) Fork or clone the myth's repository
