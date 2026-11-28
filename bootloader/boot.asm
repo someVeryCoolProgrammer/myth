@@ -32,37 +32,37 @@ ebr_volume_label: db "myth os    "
 ebr_system_id: db "FAT12    "
 
 start:
-    jmp main
+	jmp main
 
 puts:
-    ;Prints chars to the screen
-    ;Args:
-    ;    - ds-si points to string
-    push si
-    push ax
+	;Prints chars to the screen
+	;Args:
+	;    - ds-si points to string
+	push si
+	push ax
 
 .loop:
-    lodsb
-    or al, al
-    jz .done
+	lodsb
+	or al, al
+	jz .done
 
-    mov ah, 0x0e
-    int 0x10
+	mov ah, 0x0e
+	int 0x10
 
-    jmp .loop
+	jmp .loop
 
 .done:
-    pop ax
-    pop si
-    ret
+	pop ax
+	pop si
+	ret
 
 main:
-    mov ax, 0
-    mov ds, ax
-    mov es, ax
+	mov ax, 0
+	mov ds, ax
+	mov es, ax
 
-    mov ss, ax
-    mov sp, 0x7c00
+	mov ss, ax
+	mov sp, 0x7c00
 
 	mov[ebr_drive_number], dl
 	
@@ -71,12 +71,12 @@ main:
 	mov bx, 0x7E00
 	call disk_read
 
-    mov si, welcome_message
-    call puts
+	mov si, welcome_message
+	call puts
 
         ; Disable inturrupts, so the CPU cannot get out of the hlt state.
 	cli
-    hlt
+	hlt
 
 floppy_error:
         mov si, read_failed
