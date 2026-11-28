@@ -1,8 +1,11 @@
+# GPL-3.0 license only. 
+# Copyright (c) someVeryCoolProgrammer 2026.
+
 # Virtual environment
 .venv/
 venv/
 
-# Object, executable files, or byte code files.
+# Object, executable, or byte code files.
 bin/
 *.pyc
 

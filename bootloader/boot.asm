@@ -1,4 +1,4 @@
-; GPL-3.0 license only. Copyright (c) someVeryCoolProgrammer.
+; GPL-3.0 license only. Copyright (c) someVeryCoolProgrammer 2026.
 
 org 0x7c00
 bits 16
