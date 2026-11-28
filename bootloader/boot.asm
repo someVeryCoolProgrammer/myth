@@ -1,5 +1,4 @@
 ; GPL-3.0 license only. Copyright (c) someVeryCoolProgrammer.
-; Credit to https://www.youtube.com/watch?v=9t-SPC7Tczc&list=PLFjM7v6KGMpiH2G-kT781ByCNC_0pKpPN&index= for code.
 
 org 0x7c00
 bits 16

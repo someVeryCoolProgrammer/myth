@@ -1,28 +1,36 @@
-name: Format outshell 
-# Only python and 'C' files get formatted becasue I am yet to find a formatter for asm.
+# ; GPL-3.0 license only. Copyright (c) 2026 someVeryCoolProgrammer.
+name: Format Outshell
+
+# Only Python and C files are formatted because I haven't found an ASM formatter yet.
 
 on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  format:
     runs-on: ubuntu-latest
 
     steps:
-      name: Checkout repo
-      - uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-      - Setup python:
-        use: actions/setup-pythonv@6
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
 
-      - name: Install dependencies
-        use: pip3 install -r requirements.txt
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
 
-      - name: Install clang-format 
+      - name: Install clang-format
         run: |
           sudo apt-get update
           sudo apt-get install -y clang-format
 
-      - name: Run clang-format 
+      - name: Run formatters
         run: bash ./scripts/format.sh
+

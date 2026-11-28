@@ -1,2 +1,4 @@
+# LICENCES/preferred/MIT Copyright 2026 - someVeryCoolProgrammer
+
 # Formatter for python code.
 ruff==0.17.6
