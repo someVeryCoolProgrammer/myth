@@ -9,27 +9,27 @@ bits 16
 jmp short start
 nop
 
-bdp_oem: db "MSWIN4.1"
-bdp_bytes_per_sector: dw 512
-bdp_sectors_per_cluster: db 1
-bdp_reserved_sectors: dw 1
-bdp_fat_count: db 2
-bdp_dir_entries_count: dw 0E0h
-bdp_total_sectors: dw 2880
-bdp_media_descriptor_type: db 0F0h
-bdp_sectors_per_fat: dw 9
-bdp_sectors_per_track: dw 18
-bdp_heads: dw 2
-bdp_hidden_sectors: dd 0
-dbp_large_sectors: dd 0
+bdp_oem:			db "MSWIN4.1"
+bdp_bytes_per_sector:		dw 512
+bdp_sectors_per_cluster:	db 1
+bdp_reserved_sectors:		dw 1
+bdp_fat_count:			db 2
+bdp_dir_entries_count:		dw 0E0h
+bdp_total_sectors:		dw 2880
+bdp_media_descriptor_type:	db 0F0h
+bdp_sectors_per_fat:		dw 9
+bdp_sectors_per_track:		dw 18
+bdp_heads:			dw 2
+bdp_hidden_sectors:		dd 0
+dbp_large_sectors:		dd 0
 
 ; ebr = Extended boot record
-ebr_drive_number: db 0
-                  db 0
-ebr_signiture: db 29h
-ebr_volume_id: db 12h, 34h, 56h, 76h
-ebr_volume_label: db "myth os    "
-ebr_system_id: db "FAT12    "
+ebr_drive_number:		db 0
+				db 0
+ebr_signiture:			db 29h
+ebr_volume_id:			db 12h, 34h, 56h, 76h
+ebr_volume_label:		db "myth os    "
+ebr_system_id:			db "FAT12    "
 
 start:
 	jmp main
@@ -64,24 +64,24 @@ main:
 	mov ss, ax
 	mov sp, 0x7c00
 
-	mov[ebr_drive_number], dl
+	mov [ebr_drive_number], dl
 	
 	mov ax, 1
 	mov cl, 1
 	mov bx, 0x7E00
-	call disk_read
+	call	disk_read
 
 	mov si, welcome_message
-	call puts
+	call	puts
 
         ; Disable inturrupts, so the CPU cannot get out of the hlt state.
 	cli
 	hlt
 
 floppy_error:
-        mov si, read_failed
-        call puts
-        jmp wait_key_and_reboot
+        mov	si, read_failed
+        call	puts
+        jmp	wait_key_and_reboot
 
 wait_key_and_reboot:
         mov ah, 0
@@ -108,12 +108,12 @@ lba_to_chs:
         inc dx
         mov cx, dx
 
-        xor dx, dx
-        div word[bdp_heads]
-        mov dh, dl
-        mov ch, al
-        shl ah, 6
-        or cl, ah
+        xor	dx, dx
+        div	word[bdp_heads]
+        mov	dh, dl
+        mov	ch, al
+        shl	ah, 6
+        or	cl, ah
 
         pop ax
         mov dl, al
@@ -150,9 +150,9 @@ disk_read:
         popa
         call disk_reset
 
-        dec di
-        test di, di
-        jnz .retry
+        dec	di
+        test	di, di
+        jnz	.retry
 
 .fail:
         ; All attempts have been exhausted
@@ -175,15 +175,15 @@ disk_reset:
         ;       dl: Drive number
 
         pusha
-        mov ah, 0
+        mov	ah, 0
         stc
-        int 13h
-        jc floppy_error
+        int	13h
+        jc	floppy_error
         popa
         ret
 
-welcome_message: db "Welcome to myth os!", nl, 0
-read_failed: db "Read from disk failed.", nl, 0
+welcome_message:	db "Welcome to myth os!", nl, 0
+read_failed:		db "Read from disk failed.", nl, 0
 
 times 510-($-$$) db 0
 dw 0AA55h
