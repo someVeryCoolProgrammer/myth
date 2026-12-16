@@ -1,5 +1,4 @@
-# ; GPL-3.0 license only. Copyright (c) 2026 someVeryCoolProgrammer.
-find . -type f -name "*.c" -exec clang-format -i {} +
+# ; GPL-3.0 license only. 
+# Copyright (c) 2026 someVeryCoolProgrammer.
 
-ruff format .
-ruff check --fix
+find . -type f -name "*.c" -exec clang-format -i {} +

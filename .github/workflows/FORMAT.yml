@@ -1,8 +1,6 @@
 # ; GPL-3.0 license only. Copyright (c) 2026 someVeryCoolProgrammer.
 name: Format Outshell
 
-# Only Python and C files are formatted because I haven't found an ASM formatter yet.
-
 on:
   push:
   pull_request:
@@ -17,14 +15,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.x'
-
-      - name: Install Python dependencies
-        run: python -m pip install -r requirements.txt
 
       - name: Install clang-format
         run: |

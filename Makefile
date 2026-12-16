@@ -1,22 +1,23 @@
-# GPL-3.0 license only. Copyright (c) 2026 someVeryCoolProgrammer.
+# MIT license Only.
+# Copyright someVeryCoolProgrammer 2026 - present.
 
-ASM = nasm
+CC := gcc
+CPPFLAGS := -Iinclude
+CFLAGS := -std=gnu23 -Iinclude -Wall -Wextra -Wpedantic -Wconversion -Wshadow -ffreestanding
 
-BIN_DIR = bin
+SRC := kernel/kmain.c
 
-.PHONY: all floppy_image bootloader clean 
+.PHONY: all clean run
 
-floppy_image: $(BIN_DIR)/main_floppy.img
+all: 
+	@mkdir -p bin
+	@mkdir -p bin/obj
+	@$(CC) $(CPPFLAGS) $(CFLAGS) -c $(SRC) -o bin/obj/myth.o 
+	@ld -T linker.lds -o bin/myth bin/obj/myth.o 	
 
-$(BIN_DIR)/main_floppy.img: bootloader 
-	dd if=/dev/zero of=$(BIN_DIR)/main_floppy.img bs=512 count=2880
-	mkfs.fat -F 12 -n "NBOS" $(BIN_DIR)/main_floppy.img
-	dd if=$(BIN_DIR)/bootloader.bin of=$(BIN_DIR)/main_floppy.img conv=notrunc
-
-bootloader: $(BIN_DIR)/bootloader.bin
-
-$(BIN_DIR)/bootloader.bin: bootloader/boot.asm
-	$(ASM) bootloader/boot.asm -f bin -o $(BIN_DIR)/bootloader.bin
-
+run:
+	@qemu-system-x86_64 -drive file=myth.iso,format=raw
+	
 clean:
-	rm -rf bin/*.img bin/*.bin
+	@rm -rf bin/*
+	@rm -rf *.iso

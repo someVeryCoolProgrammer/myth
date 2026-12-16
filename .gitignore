@@ -1,17 +1,8 @@
-# GPL-3.0 license only. 
-# Copyright (c) someVeryCoolProgrammer 2026.
+# GPL-3.0 license only. Copyright (c) someVeryCoolProgrammer 2026.
 
-# Virtual environment
-.venv/
-venv/
-
-# Object, executable, or byte code files.
+# Build files.
+limine-binary/
+limine-binary.tar.gz/
+iso_root/
+*.iso
 bin/
-*.pyc
-
-# Cache files.
-**/__pycache__/
-.ruff_cache
-
-# ISO
-*.img
