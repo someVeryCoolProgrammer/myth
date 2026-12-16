@@ -2,7 +2,7 @@
 
 # Build files.
 limine-binary/
-limine-binary.tar.gz/
+/limine-binary.tar.gz
 iso_root/
 *.iso
 bin/
