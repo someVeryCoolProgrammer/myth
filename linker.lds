@@ -8,10 +8,10 @@ ENTRY(kernel_main)
 
 PHDRS
 {
-	limine_requests PT_LOAD;
-	text PT_LOAD;
-	rodata PT_LOAD;
-	data PT_LOAD;
+	limine_requests PT_LOAD FLAGS(0x06);
+	text PT_LOAD FLAGS(0x05);
+	rodata PT_LOAD FLAGS(0x04);
+	data PT_LOAD FLAGS(0x6);
 }
 
 SECTIONS
@@ -36,7 +36,7 @@ SECTIONS
 	. = ALIGN(CONSTANT(MAXPAGESIZE));
 	
 	.rodata : {
-		*(.rodata .text.*)
+		*(.rodata .rodata.*)
 	} :rodata
 	
 	. = ALIGN(CONSTANT(MAXPAGESIZE));
