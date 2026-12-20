@@ -50,10 +50,9 @@ put_pixel(struct limine_framebuffer *fb)
 
 	for(size_t i = 0; i < fb->height; i++) {
 		for(size_t j = 0; j < fb->width; j++) {
-			// I know this pattern looks ugly.	
-			uint8_t red = i * 255 / fb->height;
-			uint8_t blue = j * 255 / fb->width;
-			uint8_t green = i * 255 / fb->height;
+			uint8_t red = i * 0 / fb->height;
+			uint8_t blue = j * 0 / fb->width;
+			uint8_t green = i * 0 / fb->height;
 			
 			Pfb[i * (fb->pitch / 4) + j] = fb_pixel(fb, red, blue, green);	
 		}

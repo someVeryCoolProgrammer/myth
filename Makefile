@@ -3,15 +3,17 @@
 
 CC := gcc
 CPPFLAGS := -Iinclude
-CFLAGS := -std=gnu23 -Iinclude -Wall -Wextra -Wpedantic -Wconversion -Wshadow -ffreestanding
+CFLAGS := -std=gnu23
+WARNINGS := -Wall -Wextra -Wpedantic -Wconversion -Wshadow -ffreestanding
 
-SRC := kernel/kmain.c
+DIRS := kernel
+SRC := $(shell find $(DIRS) -type f -name "*.c")
 
 .PHONY: all clean run iso 
 
-all: 
+all: $(SRC) 
 	@mkdir -p bin/obj
-	@$(CC) $(CPPFLAGS) $(CFLAGS) -c $(SRC) -o bin/obj/myth.o 
+	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $(SRC) -o bin/obj/myth.o 
 	@ld -T linker.lds -o bin/myth bin/obj/myth.o 	
 
 run:
@@ -21,7 +23,24 @@ clean:
 	@rm -rf limine-binary/ iso_root/ *.iso bin/*
 
 iso:
-	@bash scripts/create_iso.sh
+	@curl -fL -o limine-binary.tar.gz https://github.com/Limine-Bootloader/Limine/releases/latest/download/limine-binary.tar.gz
+	@gunzip < limine-binary.tar.gz | tar -xf -
+	@make -C limine-binary
+	@mkdir -p iso_root
+	@mkdir -p iso_root/boot
+	@cp -v bin/myth iso_root/boot/
+	@mkdir -p iso_root/boot/limine
+	@cp -v limine.conf limine-binary/limine-bios.sys limine-binary/limine-bios-cd.bin \
+		limine-binary/limine-uefi-cd.bin iso_root/boot/limine/
+	@mkdir -p iso_root/EFI/BOOT
+	@cp -v limine-binary/BOOTX64.EFI iso_root/EFI/BOOT/
+	@cp -v limine-binary/BOOTIA32.EFI iso_root/EFI/BOOT/
+	@xorriso -as mkisofs -R -r -J -b boot/limine/limine-bios-cd.bin \
+        	-no-emul-boot -boot-load-size 4 -boot-info-table -hfsplus \
+        	-apm-block-size 2048 --efi-boot boot/limine/limine-uefi-cd.bin \
+        	-efi-boot-part --efi-boot-image --protective-msdos-label \
+        	iso_root -o myth.iso
+	@./limine-binary/limine bios-install myth.iso
 
 help:
 	@echo Available Rules:
