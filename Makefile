@@ -3,18 +3,22 @@
 
 CC := gcc
 CPPFLAGS := -Iinclude
-CFLAGS := -std=gnu23
+CFLAGS := -std=gnu23 -nostdlib
 WARNINGS := -Wall -Wextra -Wpedantic -Wconversion -Wshadow -ffreestanding
 
-DIRS := kernel
-SRC := $(shell find $(DIRS) -type f -name "*.c")
+KERNEL := kernel 
+KERNEL_SRC := $(shell find $(KERNEL) -type f -name "*.c")
+
+DRIVERS := drivers 
+DRIVERS_SRC := $(shell find $(DRIVERS) -type f -name "*.c")
 
 .PHONY: all clean run iso 
 
 all: $(SRC) 
 	@mkdir -p bin/obj
-	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $(SRC) -o bin/obj/myth.o 
-	@ld -T linker.lds -o bin/myth bin/obj/myth.o 	
+	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $(KERNEL_SRC) -o bin/obj/kmain.o 
+	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $(DRIVERS_SRC) -o bin/obj/fb.o 
+	@ld -T linker.lds -o bin/myth bin/obj/kmain.o bin/obj/fb.o 	
 
 run:
 	@qemu-system-x86_64 -drive file=myth.iso,format=raw
