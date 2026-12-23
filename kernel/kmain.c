@@ -2,11 +2,12 @@
 /* Copyright: someVeryCoolProgrammer 2026 */
 
 #include <stddef.h>
-#include <stdint.h>
 #include <stdnoreturn.h>
 
 #include <bootloader/limine.h>
 #include <drivers/fb.h>
+#include <lib/types/int.h>
+#include <logging/print.h>
 
 __attribute__((used, section(".limine_requests")))
 static volatile uint64 limine_base_revision[] = LIMINE_BASE_REVISION(6);
@@ -30,6 +31,24 @@ halt(void) {
 	}	
 }
 
+/* This function is here instead of fb.c because this function should never be used other than 
+ * being called once in kmain.c. */
+static void 
+draw_screen(struct limine_framebuffer *fb, uint8 r, uint8 g, uint8 b)
+{
+	volatile uint32 *Pfb = fb->address;
+
+	for(size_t i = 0; i < fb->height; i++) {
+		for(size_t j = 0; j < fb->width; j++) {
+			uint8 red = fb->width * r / fb->height;
+			uint8 green = fb->width * g / fb->height;
+			uint8 blue = fb->width * b / fb->height;
+			
+			Pfb[i * (fb->pitch / 4) + j] = fb_pixel(fb, red, green, blue);	
+		}
+	}
+}
+
 void
 kernel_main(void)
 {
@@ -40,6 +59,8 @@ kernel_main(void)
 	if(limine_fb_request.response == NULL || limine_fb_request.response->framebuffer_count < 1) {
 		halt();
 	}
+	
+	const char character = 'z'; 
 
 	for(size_t i = 0; i < limine_fb_request.response->framebuffer_count; i++) {
 		struct limine_framebuffer *limine_fb = limine_fb_request.response->framebuffers[i];
@@ -47,8 +68,12 @@ kernel_main(void)
 		if (limine_fb->memory_model != LIMINE_FRAMEBUFFER_RGB || limine_fb->bpp != 32) {
 			halt();
 		}
+		draw_screen(limine_fb, 0, 0, 0);	
 		
-		put_pixel(limine_fb);
+		if(write_char(limine_fb, 100, 100, character, 255, 255, 255) == 1) {
+			halt();
+		}
 	}
+
 	halt();
 }
