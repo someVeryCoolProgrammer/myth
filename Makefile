@@ -12,7 +12,7 @@ KERNEL_SRC := $(shell find $(KERNEL) -type f -name "*.c")
 # TODO: Find a better solution to finding *.c files and generating them into
 # object files.
 
-.PHONY: all clean run iso 
+.PHONY: all clean run iso format 
 
 all: $(SRC) 
 	@mkdir -p bin/obj
@@ -47,9 +47,13 @@ iso:
         	iso_root -o myth.iso
 	@./limine-binary/limine bios-install myth.iso
 
+format:
+	@find . -type f -name "*.c" -exec clang-format -i {} +
+
 help:
 	@echo Available Rules:
 	@echo all:      Compile myths kernel.   Usage: make
 	@echo run:      Run myth.               Usage: make run
 	@echo clean:    Remove build files.     Usage: make clean
 	@echo iso:      Create myth iso image.  Usage: make iso 
+	@echo format:	Format "myth's" C code	Usage: make format
