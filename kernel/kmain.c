@@ -37,7 +37,7 @@ static void
 draw_screen(struct limine_framebuffer *fb, uint8 r, uint8 g, uint8 b)
 {
 	volatile uint32 *Pfb = fb->address;
-
+	
 	for(size_t i = 0; i < fb->height; i++) {
 		for(size_t j = 0; j < fb->width; j++) {
 			uint8 red = fb->width * r / fb->height;
@@ -60,8 +60,8 @@ kernel_main(void)
 		halt();
 	}
 	
-	const char character = 'z'; 
-
+	static const char *welcome_message = "hellofrommythos";
+	
 	for(size_t i = 0; i < limine_fb_request.response->framebuffer_count; i++) {
 		struct limine_framebuffer *limine_fb = limine_fb_request.response->framebuffers[i];
 
@@ -69,8 +69,8 @@ kernel_main(void)
 			halt();
 		}
 		draw_screen(limine_fb, 0, 0, 0);	
-		
-		if(write_char(limine_fb, 100, 100, character, 255, 255, 255) == 1) {
+
+		if(write_string(limine_fb, 200, 200, welcome_message, 255, 255, 255) == 1) {
 			halt();
 		}
 	}

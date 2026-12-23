@@ -9,7 +9,7 @@
 
 struct glyphs
 {
-	const volatile uint8 *characters[128];
+	const volatile uint8 *character_table[128];
 
 	const volatile uint8 a[8]; 
 	const volatile uint8 b[8]; 
@@ -326,7 +326,8 @@ static struct glyphs glyph =
                 0b01111110,
                 0b00000000
         },
-        .characters = {
+	
+	.character_table = {
                 ['a'] = glyph.a,
                 ['b'] = glyph.b,
                 ['c'] = glyph.c,
@@ -360,7 +361,7 @@ static struct glyphs glyph =
 int
 write_char(struct limine_framebuffer *fb, uint32 x, uint32 y, const char character, uint8 r, uint8 g, uint8 b)
 {
-	const volatile uint8 *letter = glyph.characters[(uint8)character];
+	const volatile uint8 *letter = glyph.character_table[(uint8)character];
 
 	if(letter == NULL) {
 		return 1;
@@ -376,4 +377,19 @@ write_char(struct limine_framebuffer *fb, uint32 x, uint32 y, const char charact
 	return 0;
 }
 
+int
+write_string(struct limine_framebuffer *fb, uint32 x, uint32 y, const char *string, uint8 r, uint8 g, uint8 b)
+{
+	static uint8 i = 0; 
 
+	while(*string) {
+		if(write_char(fb, x, y, string[i], r, g, b) == 1) {
+			return 1;
+		}
+	
+		/* Char width is 8 but we use 12 for spacing. */
+		x += 12; 
+		i++;	
+	}
+	return 0;
+}
