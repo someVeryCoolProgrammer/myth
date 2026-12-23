@@ -60,7 +60,7 @@ kernel_main(void)
 		halt();
 	}
 	
-	static const char *welcome_message = "hellofrommythos";
+	static const char *welcome_message = "hello from myth operating system \nhey";
 	
 	for(size_t i = 0; i < limine_fb_request.response->framebuffer_count; i++) {
 		struct limine_framebuffer *limine_fb = limine_fb_request.response->framebuffers[i];
@@ -70,7 +70,7 @@ kernel_main(void)
 		}
 		draw_screen(limine_fb, 0, 0, 0);	
 
-		if(write_string(limine_fb, 200, 200, welcome_message, 255, 255, 255) == 1) {
+		if(write_string(limine_fb, 540, 50, welcome_message, 255, 255, 255) == 1) {
 			halt();
 		}
 	}

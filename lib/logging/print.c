@@ -7,10 +7,16 @@
 #include <logging/print.h>
 #include <lib/types/int.h>
 
+#define CHAR_WIDTH 8
+#define CHAR_HEIGHT 8
+
 struct glyphs
 {
 	const volatile uint8 *character_table[128];
 
+	const volatile uint8 new_line[8];
+
+	const volatile uint8 space[8];
 	const volatile uint8 a[8]; 
 	const volatile uint8 b[8]; 
 	const volatile uint8 c[8]; 
@@ -41,6 +47,17 @@ struct glyphs
 
 static struct glyphs glyph = 
 {
+	.space = {
+		0b00000000,
+		0b00000000,
+		0b00000000,
+		0b00000000,
+		0b00000000,
+		0b00000000,
+		0b00000000,
+		0b00000000
+	},
+	
 	.a = {
 		0b11111111,
 		0b00000001,
@@ -119,14 +136,14 @@ static struct glyphs glyph =
         },
 
         .h = {
-                0b01000010,
-                0b01000010,
+                0b01000000,
+                0b01000000,
+                0b01000000,
                 0b01111110,
                 0b01000010,
                 0b01000010,
                 0b01000010,
-                0b01000010,
-                0b00000000
+                0b01000010
         },
 
         .i = {
@@ -328,7 +345,9 @@ static struct glyphs glyph =
         },
 	
 	.character_table = {
-                ['a'] = glyph.a,
+		['\n'] = glyph.new_line,
+		[' '] = glyph.space,
+		['a'] = glyph.a,
                 ['b'] = glyph.b,
                 ['c'] = glyph.c,
                 ['d'] = glyph.d,
@@ -361,6 +380,10 @@ static struct glyphs glyph =
 int
 write_char(struct limine_framebuffer *fb, uint32 x, uint32 y, const char character, uint8 r, uint8 g, uint8 b)
 {
+	if(character == '\n') {
+		y += CHAR_HEIGHT;
+	}
+	
 	const volatile uint8 *letter = glyph.character_table[(uint8)character];
 
 	if(letter == NULL) {
@@ -382,13 +405,27 @@ write_string(struct limine_framebuffer *fb, uint32 x, uint32 y, const char *stri
 {
 	static uint8 i = 0; 
 
+	uint32 original_value_of_x = x;
+
 	while(*string) {
+		if(string[i] == '\n') {
+		
+			/* You have have caught an important problem.
+			 * Only adding 8 is not enough space between 
+			 * the first line and the second. So we 
+			 * multiply CHAR_HEIGHT by 2. */
+			y += (CHAR_HEIGHT * 2);
+			
+			/* There is trailing white space left so
+			 * we subtract 8 from original_value_of_x. */
+			x = (original_value_of_x - 8);
+		}
+
 		if(write_char(fb, x, y, string[i], r, g, b) == 1) {
 			return 1;
 		}
 	
-		/* Char width is 8 but we use 12 for spacing. */
-		x += 12; 
+		x += CHAR_WIDTH; 
 		i++;	
 	}
 	return 0;
