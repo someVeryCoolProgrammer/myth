@@ -70,7 +70,7 @@ kernel_main(void)
 	}
 
 	static const char *welcome_message =
-	    "hello from myth operating system \nhey";
+	    "Welcome to myth OS!\n";
 
 	for (size_t i = 0; i < limine_fb_request.response->framebuffer_count;
 	     i++) {
