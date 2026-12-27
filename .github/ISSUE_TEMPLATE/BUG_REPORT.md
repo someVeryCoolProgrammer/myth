@@ -1,26 +1,19 @@
 ---
-name: Bug report
-about: Report a bug
+name: Report A bug 
+about: Report A BUg In Myth's Kernel.  
 title: "[BUG]"
 labels: ''
 assignees: ''
-
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+# Description Of The Bug:
 
-**To Reproduce**
-Steps to reproduce the behavior:
+# Steps To Reproduce:
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+# Expected Behavior:
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+# Myth's Kernel Version:
 
-**Version** 
- - Myth Version 
+# Screenshots, Videos, And/Or Other ReleventResources:
 
-**Additional context**
-Add any other context about the problem here.
+# Additional Context:

@@ -1,11 +1,13 @@
 <!-- Thank you for contributing to myth! -->
 
-### What You Changed And Why You Changed What You Changed
+### What Did You Change: 
 
-### Please Include Some Code Snippets
+### Why Did You Change What You Changed:
 
-### Check off the following:
+### Additinal Context:  
 
-- [ ] I have read the code I have read.
-- [ ] I have not made myth less private and/or harder to use/install.
-- [ ] I have tested the code that I have written. 
+### Checklist:
+
+- [] I have follow [https://github.com/someVeryCoolProgrammer/myth/blob/main/docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) to the best my ability.
+- [] I agree to comply with [https://github.com/someVeryCoolProgrammer/myth/blob/main/docs/CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md).
+- [] I have updated any relevent documentation (inside the docs/ directory) that may be out of data because of my changes. 

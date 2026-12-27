@@ -1,10 +1,7 @@
 ---
-name: Custom issue template
-about: Custom issue
+name: Blang Issue 
+about: Create A Custom Issue. 
 title: "[CUSTOM]"
 labels: ''
 assignees: ''
-
 ---
-
-# Describe your issue:

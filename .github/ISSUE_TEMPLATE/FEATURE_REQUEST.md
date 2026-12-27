@@ -1,20 +1,15 @@
 ---
-name: Feature request
-about: Request a feature
+name: Feature Request  
+about: Request A Feature.
 title: "[FEATURE]"
 labels: ''
 assignees: ''
-
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. 
+# Is Your Feature Request Related To A Problem:
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+# Describe The Solution You'd Like: 
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+# Describe Alternatives You've Considered:
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+# Additional Contex: 
