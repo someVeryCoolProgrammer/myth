@@ -1,6 +1,3 @@
-/* GPL-3.0 license only */
-/* Copyright: someVeryCoolProgrammer 2026 */
-
 #ifndef PRINT_H
 #define PRINT_H
 

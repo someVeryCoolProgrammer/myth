@@ -1,9 +1,6 @@
 # .github
 Issues template, and PR templates.
 
-# LICENCES
-Myth's prefered licences.
-
 # docs
 Contains documentation for myth's kernel.
 

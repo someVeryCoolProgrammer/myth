@@ -1,6 +1,3 @@
-/* GPL-3.0 license only */
-/* Copyright: someVeryCoolProgrammer 2026 */
-
 #include <stddef.h>
 #include <stdnoreturn.h>
 

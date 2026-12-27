@@ -1,6 +1,3 @@
-/* GPL-3.0 License Only. */
-/* Copyright someVeryCoolProgrammer 2026 */
-
 #include <stddef.h>
 
 #include <bootloader/limine.h>

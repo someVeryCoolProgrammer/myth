@@ -1,6 +1,3 @@
-# MIT license Only.
-# Copyright someVeryCoolProgrammer 2026 - present.
-
 TARGET := x86_64-elf
 
 CC := $(TARGET)-gcc

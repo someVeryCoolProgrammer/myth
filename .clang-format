@@ -1,5 +1,3 @@
-# MIT License only. Copyright (c) someVeryCoolProgrammer 2026.
-
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false

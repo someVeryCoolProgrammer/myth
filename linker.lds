@@ -1,6 +1,3 @@
-/* GPL-3.0 License Only */
- /* Copyright someVeryCoolProgrammer 2026 */
-
 OUTPUT_FORMAT(elf64-x86-64)
 
 ENTRY(kernel_main)
