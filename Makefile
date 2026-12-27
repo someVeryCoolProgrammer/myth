@@ -7,29 +7,35 @@ CC := $(TARGET)-gcc
 LD := $(TARGET)-ld
 
 CPPFLAGS := -Iinclude
-CFLAGS := -std=gnu23 -nostdlib
+CFLAGS := -std=gnu23 -nostdlib -ffreestanding
 WARNINGS := -Wall -Wextra -Wpedantic -Wconversion -Wshadow -ffreestanding
 
-KERNEL := kernel 
-KERNEL_SRC := $(shell find $(KERNEL) -type f -name "*.c")
+BIN_DIR := bin
 
-# TODO: Find a better solution to finding *.c files and generating them into
-# object files.
+SRC := $(shell find . -type f -name "*.c" -not -path "bin/*" -not -path "limine-binary/*") 
+OBJ := $(patsubst ./%.c,$(BIN_DIR)/obj/%.o,$(SRC))
 
-.PHONY: all clean run iso format 
+KERNEL := bin/myth.elf
 
-all: $(SRC) 
+.PHONY: all obj clean run iso format 
+
+all: $(KERNEL)
+
+$(BIN_DIR)/obj/%.o: %.c
+	@mkdir -p $(@D)
+	@$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+$(KERNEL): $(OBJ) linker.lds
+	@$(LD) -T linker.lds $(OBJ) -o $@	
+
+obj:
 	@mkdir -p bin/obj
-	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $(KERNEL_SRC) -o bin/obj/kmain.o 
-	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c drivers/fb.c -o bin/obj/fb.o 
-	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c lib/logging/print.c -o bin/obj/print.o
-	@$(LD) -T linker.lds -o bin/myth bin/obj/kmain.o bin/obj/fb.o bin/obj/print.o 	
 
 run:
 	@qemu-system-x86_64 -drive file=myth.iso,format=raw
 	
 clean:
-	@rm -rf limine-binary/ iso_root/ *.gz *.iso bin/*
+	@rm -rf limine-binary/ iso_root/ *.gz *.iso $(BIN_DIR)/*
 
 iso:
 	@curl -fL -o limine-binary.tar.gz https://github.com/Limine-Bootloader/Limine/releases/latest/download/limine-binary.tar.gz
@@ -37,7 +43,7 @@ iso:
 	@make -C limine-binary
 	@mkdir -p iso_root
 	@mkdir -p iso_root/boot
-	@cp -v bin/myth iso_root/boot/
+	@cp -v bin/myth.elf iso_root/boot/
 	@mkdir -p iso_root/boot/limine
 	@cp -v limine.conf limine-binary/limine-bios.sys limine-binary/limine-bios-cd.bin \
 		limine-binary/limine-uefi-cd.bin iso_root/boot/limine/
@@ -56,7 +62,8 @@ format:
 
 help:
 	@echo "all:      Compile myth's kernel.		Usage: make"
+	@echo "obj:	  Make obj dir(bin/obj)			Usage: make obj"	
 	@echo "run:      Run myth.				Usage: make run"
 	@echo "clean:    Remove build files.			Usage: make clean"
 	@echo "iso:      Create myth iso image.		Usage: make iso" 
-	@echo "format:	 Format myth's C code.			Usage: make format"
+	@echo "format:	  Format myth's C code.			Usage: make format"
