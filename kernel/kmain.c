@@ -69,8 +69,7 @@ kernel_main(void)
 		halt();
 	}
 
-	static const char *welcome_message =
-	    "Welcome to myth OS!\n";
+	static const char *welcome_message = "Welcome to myth OS!\n";
 
 	for (size_t i = 0; i < limine_fb_request.response->framebuffer_count;
 	     i++) {

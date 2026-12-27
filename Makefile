@@ -1,7 +1,11 @@
 # MIT license Only.
 # Copyright someVeryCoolProgrammer 2026 - present.
 
-CC := gcc
+TARGET := x86_64-elf
+
+CC := $(TARGET)-gcc
+LD := $(TARGET)-ld
+
 CPPFLAGS := -Iinclude
 CFLAGS := -std=gnu23 -nostdlib
 WARNINGS := -Wall -Wextra -Wpedantic -Wconversion -Wshadow -ffreestanding
@@ -19,7 +23,7 @@ all: $(SRC)
 	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $(KERNEL_SRC) -o bin/obj/kmain.o 
 	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c drivers/fb.c -o bin/obj/fb.o 
 	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c lib/logging/print.c -o bin/obj/print.o
-	@ld -T linker.lds -o bin/myth bin/obj/kmain.o bin/obj/fb.o bin/obj/print.o 	
+	@$(LD) -T linker.lds -o bin/myth bin/obj/kmain.o bin/obj/fb.o bin/obj/print.o 	
 
 run:
 	@qemu-system-x86_64 -drive file=myth.iso,format=raw
@@ -51,9 +55,8 @@ format:
 	@find . -type f -name "*.c" -exec clang-format -i {} +
 
 help:
-	@echo Available Rules:
-	@echo all:      Compile myths kernel.   Usage: make
-	@echo run:      Run myth.               Usage: make run
-	@echo clean:    Remove build files.     Usage: make clean
-	@echo iso:      Create myth iso image.  Usage: make iso 
-	@echo format:	Format "myth's" C code	Usage: make format
+	@echo "all:      Compile myth's kernel.		Usage: make"
+	@echo "run:      Run myth.				Usage: make run"
+	@echo "clean:    Remove build files.			Usage: make clean"
+	@echo "iso:      Create myth iso image.		Usage: make iso" 
+	@echo "format:	 Format myth's C code.			Usage: make format"
