@@ -3,6 +3,7 @@
 
 #include <bootloader/limine.h>
 #include <drivers/fb.h>
+#include "../arch/x86_64/gdt.h"
 #include <lib/types/int.h>
 #include <logging/print.h>
 
@@ -84,6 +85,8 @@ kernel_main(void)
 			halt();
 		}
 	}
+	
+	init_gdt();
 
 	halt();
 }

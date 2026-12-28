@@ -3,30 +3,40 @@ TARGET := x86_64-elf
 CC := $(TARGET)-gcc
 LD := $(TARGET)-ld
 
+NASM := nasm
+NASMFLAGS := -f elf64
+
 CPPFLAGS := -Iinclude
-CFLAGS := -std=gnu23 -nostdlib -ffreestanding
+CFLAGS := -std=gnu23 -nostdlib -mcmodel=kernel
 WARNINGS := -Wall -Wextra -Wpedantic -Wconversion -Wshadow -ffreestanding
 
 BIN_DIR := bin
 
-SRC := $(shell find . -type f -name "*.c" -not -path "bin/*" -not -path "limine-binary/*") 
-OBJ := $(patsubst ./%.c,$(BIN_DIR)/obj/%.o,$(SRC))
+SRC_C := $(shell find . -type f -name "*.c" -not -path "./$(BIN_DIR)/*" -not -path "./limine-binary/*") 
+OBJ_C := $(patsubst ./%.c,$(BIN_DIR)/obj/%.o,$(SRC_C))
 
-KERNEL := bin/myth.elf
+SRC_ASM := $(shell find . -type f -name "*.asm" -not -path "./$(BIN_DIR)/*" -not -path "./limine-binary/*") 
+OBJ_ASM := $(patsubst ./%.asm,$(BIN_DIR)/obj/%.o,$(SRC_ASM))
 
-.PHONY: all obj clean run iso format 
+OBJ := $(OBJ_C) $(OBJ_ASM)
 
-all: $(KERNEL)
+MYTH := bin/myth.elf
 
+.PHONY: all kernel clean run iso format help
+
+all: clean format kernel iso run 
+
+kernel: $(KERNEL)
 $(BIN_DIR)/obj/%.o: %.c
 	@mkdir -p $(@D)
-	@$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $< -o $@
 
-$(KERNEL): $(OBJ) linker.lds
-	@$(LD) -T linker.lds $(OBJ) -o $@	
+$(BIN_DIR)/obj/%.o: %.asm
+	@mkdir -p $(@D)
+	@$(NASM) $(NASMFLAGS) $< -o $@
 
-obj:
-	@mkdir -p bin/obj
+$(MYTH): $(OBJ) linker.lds
+	@$(LD) -T linker.lds $(OBJ) -o $@
 
 run:
 	@qemu-system-x86_64 -drive file=myth.iso,format=raw
@@ -55,12 +65,12 @@ iso:
 	@./limine-binary/limine bios-install myth.iso
 
 format:
-	@find . -type f -name "*.c" -exec clang-format -i {} +
+	@find . -type f -name "*.c" -name "*.h" -exec clang-format -i {} +
 
 help:
-	@echo "all:      Compile myth's kernel.		Usage: make"
-	@echo "obj:	  Make obj dir(bin/obj)			Usage: make obj"	
+	@echo "all:      Combine all commands into one.	Usage: make"
+	@echo "kernel:	  Compile myth's kernel			Usage: make kernel"	
 	@echo "run:      Run myth.				Usage: make run"
 	@echo "clean:    Remove build files.			Usage: make clean"
 	@echo "iso:      Create myth iso image.		Usage: make iso" 
-	@echo "format:	  Format myth's C code.			Usage: make format"
+	@echo "format:	  Format myth's code.			Usage: make format"

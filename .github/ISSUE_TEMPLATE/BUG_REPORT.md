@@ -1,7 +1,7 @@
 ---
 name: Report A bug 
-about: Report A BUg In Myth's Kernel.  
-title: "[BUG]"
+about: Report A Bug In Myth's Kernel.  
+title: ''
 labels: ''
 assignees: ''
 ---
@@ -16,4 +16,4 @@ assignees: ''
 
 # Screenshots, Videos, And/Or Other ReleventResources:
 
-# Additional Context:
+# Additiona Context:

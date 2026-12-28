@@ -1,7 +1,7 @@
 ---
 name: Blang Issue 
 about: Create A Custom Issue. 
-title: "[CUSTOM]"
+title: '' 
 labels: ''
 assignees: ''
 ---

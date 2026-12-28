@@ -17,7 +17,7 @@
 #ifndef LIMINE_H
 #define LIMINE_H 1
 
-#include <stdint.h>
+#include <lib/types/int.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,10 +45,10 @@ extern "C" {
 #define LIMINE_COMMON_MAGIC 0xc7b1dd30df4c8b88, 0x0a82e883a194f07b
 
 struct limine_uuid {
-    uint32_t a;
-    uint16_t b;
-    uint16_t c;
-    uint8_t d[8];
+    uint32 a;
+    uint16 b;
+    uint16 c;
+    uint8 d[8];
 };
 
 #define LIMINE_MEDIA_TYPE_GENERIC 0
@@ -56,17 +56,17 @@ struct limine_uuid {
 #define LIMINE_MEDIA_TYPE_TFTP 2
 
 struct limine_file {
-    uint64_t revision;
+    uint64 revision;
     LIMINE_PTR(void *) address;
-    uint64_t size;
+    uint64 size;
     LIMINE_PTR(char *) path;
     LIMINE_PTR(char *) string;
-    uint32_t media_type;
-    uint32_t unused;
-    uint8_t tftp_ipv4[4];
-    uint32_t tftp_port;
-    uint32_t partition_index;
-    uint32_t mbr_disk_id;
+    uint32 media_type;
+    uint32 unused;
+    uint8 tftp_ipv4[4];
+    uint32 tftp_port;
+    uint32 partition_index;
+    uint32 mbr_disk_id;
     struct limine_uuid gpt_disk_uuid;
     struct limine_uuid gpt_part_uuid;
     struct limine_uuid part_uuid;
@@ -77,14 +77,14 @@ struct limine_file {
 #define LIMINE_BOOTLOADER_INFO_REQUEST_ID { LIMINE_COMMON_MAGIC, 0xf55038d8e2a1202f, 0x279426fcf5f59740 }
 
 struct limine_bootloader_info_response {
-    uint64_t revision;
+    uint64 revision;
     LIMINE_PTR(char *) name;
     LIMINE_PTR(char *) version;
 };
 
 struct limine_bootloader_info_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_bootloader_info_response *) response;
 };
 
@@ -93,13 +93,13 @@ struct limine_bootloader_info_request {
 #define LIMINE_EXECUTABLE_CMDLINE_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x4b161536e598651e, 0xb390ad4a2f1f303a }
 
 struct limine_executable_cmdline_response {
-    uint64_t revision;
+    uint64 revision;
     LIMINE_PTR(char *) cmdline;
 };
 
 struct limine_executable_cmdline_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_executable_cmdline_response *) response;
 };
 
@@ -113,13 +113,13 @@ struct limine_executable_cmdline_request {
 #define LIMINE_FIRMWARE_TYPE_SBI 3
 
 struct limine_firmware_type_response {
-    uint64_t revision;
-    uint64_t firmware_type;
+    uint64 revision;
+    uint64 firmware_type;
 };
 
 struct limine_firmware_type_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_firmware_type_response *) response;
 };
 
@@ -128,14 +128,14 @@ struct limine_firmware_type_request {
 #define LIMINE_STACK_SIZE_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x224ef0460a8e8926, 0xe1cb0fc25f46ea3d }
 
 struct limine_stack_size_response {
-    uint64_t revision;
+    uint64 revision;
 };
 
 struct limine_stack_size_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_stack_size_response *) response;
-    uint64_t stack_size;
+    uint64 stack_size;
 };
 
 /* HHDM */
@@ -143,13 +143,13 @@ struct limine_stack_size_request {
 #define LIMINE_HHDM_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x48dcf1cb8ad2b852, 0x63984e959a98244b }
 
 struct limine_hhdm_response {
-    uint64_t revision;
-    uint64_t offset;
+    uint64 revision;
+    uint64 offset;
 };
 
 struct limine_hhdm_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_hhdm_response *) response;
 };
 
@@ -165,51 +165,51 @@ struct limine_hhdm_request {
 #define LIMINE_FRAMEBUFFER_ROTATE_270 3
 
 struct limine_video_mode {
-    uint64_t pitch;
-    uint64_t width;
-    uint64_t height;
-    uint16_t bpp;
-    uint8_t memory_model;
-    uint8_t red_mask_size;
-    uint8_t red_mask_shift;
-    uint8_t green_mask_size;
-    uint8_t green_mask_shift;
-    uint8_t blue_mask_size;
-    uint8_t blue_mask_shift;
+    uint64 pitch;
+    uint64 width;
+    uint64 height;
+    uint16 bpp;
+    uint8 memory_model;
+    uint8 red_mask_size;
+    uint8 red_mask_shift;
+    uint8 green_mask_size;
+    uint8 green_mask_shift;
+    uint8 blue_mask_size;
+    uint8 blue_mask_shift;
 };
 
 struct limine_framebuffer {
     LIMINE_PTR(void *) address;
-    uint64_t width;
-    uint64_t height;
-    uint64_t pitch;
-    uint16_t bpp;
-    uint8_t memory_model;
-    uint8_t red_mask_size;
-    uint8_t red_mask_shift;
-    uint8_t green_mask_size;
-    uint8_t green_mask_shift;
-    uint8_t blue_mask_size;
-    uint8_t blue_mask_shift;
-    uint8_t unused[7];
-    uint64_t edid_size;
+    uint64 width;
+    uint64 height;
+    uint64 pitch;
+    uint16 bpp;
+    uint8 memory_model;
+    uint8 red_mask_size;
+    uint8 red_mask_shift;
+    uint8 green_mask_size;
+    uint8 green_mask_shift;
+    uint8 blue_mask_size;
+    uint8 blue_mask_shift;
+    uint8 unused[7];
+    uint64 edid_size;
     LIMINE_PTR(void *) edid;
     /* Response revision 1 */
-    uint64_t mode_count;
+    uint64 mode_count;
     LIMINE_PTR(struct limine_video_mode **) modes;
     /* Response revision 2 */
-    uint64_t upright_rotation;
+    uint64 upright_rotation;
 };
 
 struct limine_framebuffer_response {
-    uint64_t revision;
-    uint64_t framebuffer_count;
+    uint64 revision;
+    uint64 framebuffer_count;
     LIMINE_PTR(struct limine_framebuffer **) framebuffers;
 };
 
 struct limine_framebuffer_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_framebuffer_response *) response;
 };
 
@@ -223,33 +223,33 @@ struct limine_framebuffer_request {
 #define LIMINE_FLANTERM_FB_ROTATE_270 3
 
 struct limine_flanterm_fb_init_params {
-    LIMINE_PTR(uint32_t *) canvas;
-    uint64_t canvas_size;
-    uint32_t ansi_colours[8];
-    uint32_t ansi_bright_colours[8];
-    uint32_t default_bg;
-    uint32_t default_fg;
-    uint32_t default_bg_bright;
-    uint32_t default_fg_bright;
+    LIMINE_PTR(uint32 *) canvas;
+    uint64 canvas_size;
+    uint32 ansi_colours[8];
+    uint32 ansi_bright_colours[8];
+    uint32 default_bg;
+    uint32 default_fg;
+    uint32 default_bg_bright;
+    uint32 default_fg_bright;
     LIMINE_PTR(void *) font;
-    uint64_t font_width;
-    uint64_t font_height;
-    uint64_t font_spacing;
-    uint64_t font_scale_x;
-    uint64_t font_scale_y;
-    uint64_t margin;
-    uint64_t rotation;
+    uint64 font_width;
+    uint64 font_height;
+    uint64 font_spacing;
+    uint64 font_scale_x;
+    uint64 font_scale_y;
+    uint64 margin;
+    uint64 rotation;
 };
 
 struct limine_flanterm_fb_init_params_response {
-    uint64_t revision;
-    uint64_t entry_count;
+    uint64 revision;
+    uint64 entry_count;
     LIMINE_PTR(struct limine_flanterm_fb_init_params **) entries;
 };
 
 struct limine_flanterm_fb_init_params_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_flanterm_fb_init_params_response *) response;
 };
 
@@ -278,17 +278,17 @@ struct limine_flanterm_fb_init_params_request {
 #define LIMINE_PAGING_MODE_LOONGARCH_DEFAULT LIMINE_PAGING_MODE_LOONGARCH_4LVL
 
 struct limine_paging_mode_response {
-    uint64_t revision;
-    uint64_t mode;
+    uint64 revision;
+    uint64 mode;
 };
 
 struct limine_paging_mode_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_paging_mode_response *) response;
-    uint64_t mode;
-    uint64_t max_mode;
-    uint64_t min_mode;
+    uint64 mode;
+    uint64 max_mode;
+    uint64 min_mode;
 };
 
 /* MP */
@@ -304,73 +304,73 @@ typedef void (*limine_goto_address)(struct limine_mp_info *);
 #define LIMINE_MP_RESPONSE_X86_64_X2APIC (1 << 0)
 
 struct limine_mp_info {
-    uint32_t processor_id;
-    uint32_t lapic_id;
-    uint64_t reserved;
+    uint32 processor_id;
+    uint32 lapic_id;
+    uint64 reserved;
     LIMINE_PTR(limine_goto_address) goto_address;
-    uint64_t extra_argument;
+    uint64 extra_argument;
 };
 
 struct limine_mp_response {
-    uint64_t revision;
-    uint32_t flags;
-    uint32_t bsp_lapic_id;
-    uint64_t cpu_count;
+    uint64 revision;
+    uint32 flags;
+    uint32 bsp_lapic_id;
+    uint64 cpu_count;
     LIMINE_PTR(struct limine_mp_info **) cpus;
 };
 
 #elif defined (__aarch64__) || defined(_M_ARM64)
 
 struct limine_mp_info {
-    uint32_t processor_id;
-    uint32_t reserved1;
-    uint64_t mpidr;
-    uint64_t reserved;
+    uint32 processor_id;
+    uint32 reserved1;
+    uint64 mpidr;
+    uint64 reserved;
     LIMINE_PTR(limine_goto_address) goto_address;
-    uint64_t extra_argument;
+    uint64 extra_argument;
 };
 
 struct limine_mp_response {
-    uint64_t revision;
-    uint64_t flags;
-    uint64_t bsp_mpidr;
-    uint64_t cpu_count;
+    uint64 revision;
+    uint64 flags;
+    uint64 bsp_mpidr;
+    uint64 cpu_count;
     LIMINE_PTR(struct limine_mp_info **) cpus;
 };
 
 #elif defined (__riscv) && (__riscv_xlen == 64)
 
 struct limine_mp_info {
-    uint64_t processor_id;
-    uint64_t hartid;
-    uint64_t reserved;
+    uint64 processor_id;
+    uint64 hartid;
+    uint64 reserved;
     LIMINE_PTR(limine_goto_address) goto_address;
-    uint64_t extra_argument;
+    uint64 extra_argument;
 };
 
 struct limine_mp_response {
-    uint64_t revision;
-    uint64_t flags;
-    uint64_t bsp_hartid;
-    uint64_t cpu_count;
+    uint64 revision;
+    uint64 flags;
+    uint64 bsp_hartid;
+    uint64 cpu_count;
     LIMINE_PTR(struct limine_mp_info **) cpus;
 };
 
 #elif defined (__loongarch__) && (__loongarch_grlen == 64)
 
 struct limine_mp_info {
-    uint64_t processor_id;
-    uint64_t phys_id;
-    uint64_t reserved;
+    uint64 processor_id;
+    uint64 phys_id;
+    uint64 reserved;
     LIMINE_PTR(limine_goto_address) goto_address;
-    uint64_t extra_argument;
+    uint64 extra_argument;
 };
 
 struct limine_mp_response {
-    uint64_t revision;
-    uint64_t flags;
-    uint64_t bsp_phys_id;
-    uint64_t cpu_count;
+    uint64 revision;
+    uint64 flags;
+    uint64 bsp_phys_id;
+    uint64 cpu_count;
     LIMINE_PTR(struct limine_mp_info **) cpus;
 };
 
@@ -381,10 +381,10 @@ struct limine_mp_response {
 #define LIMINE_MP_REQUEST_X86_64_X2APIC (1 << 0)
 
 struct limine_mp_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_mp_response *) response;
-    uint64_t flags;
+    uint64 flags;
 };
 
 /* Memory map */
@@ -402,20 +402,20 @@ struct limine_mp_request {
 #define LIMINE_MEMMAP_RESERVED_MAPPED        8
 
 struct limine_memmap_entry {
-    uint64_t base;
-    uint64_t length;
-    uint64_t type;
+    uint64 base;
+    uint64 length;
+    uint64 type;
 };
 
 struct limine_memmap_response {
-    uint64_t revision;
-    uint64_t entry_count;
+    uint64 revision;
+    uint64 entry_count;
     LIMINE_PTR(struct limine_memmap_entry **) entries;
 };
 
 struct limine_memmap_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_memmap_response *) response;
 };
 
@@ -426,12 +426,12 @@ struct limine_memmap_request {
 typedef void (*limine_entry_point)(void);
 
 struct limine_entry_point_response {
-    uint64_t revision;
+    uint64 revision;
 };
 
 struct limine_entry_point_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_entry_point_response *) response;
     LIMINE_PTR(limine_entry_point) entry;
 };
@@ -441,13 +441,13 @@ struct limine_entry_point_request {
 #define LIMINE_EXECUTABLE_FILE_REQUEST_ID { LIMINE_COMMON_MAGIC, 0xad97e90e83f1ed67, 0x31eb5d1c5ff23b69 }
 
 struct limine_executable_file_response {
-    uint64_t revision;
+    uint64 revision;
     LIMINE_PTR(struct limine_file *) executable_file;
 };
 
 struct limine_executable_file_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_executable_file_response *) response;
 };
 
@@ -461,22 +461,22 @@ struct limine_executable_file_request {
 struct limine_internal_module {
     LIMINE_PTR(const char *) path;
     LIMINE_PTR(const char *) string;
-    uint64_t flags;
+    uint64 flags;
 };
 
 struct limine_module_response {
-    uint64_t revision;
-    uint64_t module_count;
+    uint64 revision;
+    uint64 module_count;
     LIMINE_PTR(struct limine_file **) modules;
 };
 
 struct limine_module_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_module_response *) response;
 
     /* Request revision 1 */
-    uint64_t internal_module_count;
+    uint64 internal_module_count;
     LIMINE_PTR(struct limine_internal_module **) internal_modules;
 };
 
@@ -485,13 +485,13 @@ struct limine_module_request {
 #define LIMINE_RSDP_REQUEST_ID { LIMINE_COMMON_MAGIC, 0xc5e77b6b397e7b43, 0x27637845accdcf3c }
 
 struct limine_rsdp_response {
-    uint64_t revision;
+    uint64 revision;
     LIMINE_PTR(void *) address;
 };
 
 struct limine_rsdp_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_rsdp_response *) response;
 };
 
@@ -500,14 +500,14 @@ struct limine_rsdp_request {
 #define LIMINE_SMBIOS_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x9e9046f11e095391, 0xaa4a520fefbde5ee }
 
 struct limine_smbios_response {
-    uint64_t revision;
+    uint64 revision;
     LIMINE_PTR(void *) entry_32;
     LIMINE_PTR(void *) entry_64;
 };
 
 struct limine_smbios_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_smbios_response *) response;
 };
 
@@ -516,13 +516,13 @@ struct limine_smbios_request {
 #define LIMINE_EFI_SYSTEM_TABLE_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x5ceba5163eaaf6d6, 0x0a6981610cf65fcc }
 
 struct limine_efi_system_table_response {
-    uint64_t revision;
+    uint64 revision;
     LIMINE_PTR(void *) address;
 };
 
 struct limine_efi_system_table_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_efi_system_table_response *) response;
 };
 
@@ -534,15 +534,15 @@ struct limine_efi_system_table_request {
 #define LIMINE_TPM_EVENT_LOG_FORMAT_TCG_2   2
 
 struct limine_tpm_event_log_response {
-    uint64_t revision;
-    uint64_t format;
-    uint64_t size;
+    uint64 revision;
+    uint64 format;
+    uint64 size;
     LIMINE_PTR(void *) address;
 };
 
 struct limine_tpm_event_log_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_tpm_event_log_response *) response;
 };
 
@@ -551,16 +551,16 @@ struct limine_tpm_event_log_request {
 #define LIMINE_EFI_MEMMAP_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x7df62a431d6872d5, 0xa4fcdfb3e57306c8 }
 
 struct limine_efi_memmap_response {
-    uint64_t revision;
+    uint64 revision;
     LIMINE_PTR(void *) memmap;
-    uint64_t memmap_size;
-    uint64_t desc_size;
-    uint64_t desc_version;
+    uint64 memmap_size;
+    uint64 desc_size;
+    uint64 desc_version;
 };
 
 struct limine_efi_memmap_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_efi_memmap_response *) response;
 };
 
@@ -569,13 +569,13 @@ struct limine_efi_memmap_request {
 #define LIMINE_DATE_AT_BOOT_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x502746e184c088aa, 0xfbc5ec83e6327893 }
 
 struct limine_date_at_boot_response {
-    uint64_t revision;
-    int64_t timestamp;
+    uint64 revision;
+    int64 timestamp;
 };
 
 struct limine_date_at_boot_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_date_at_boot_response *) response;
 };
 
@@ -584,14 +584,14 @@ struct limine_date_at_boot_request {
 #define LIMINE_EXECUTABLE_ADDRESS_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x71ba76863cc55f63, 0xb2644a48c516a487 }
 
 struct limine_executable_address_response {
-    uint64_t revision;
-    uint64_t physical_base;
-    uint64_t virtual_base;
+    uint64 revision;
+    uint64 physical_base;
+    uint64 virtual_base;
 };
 
 struct limine_executable_address_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_executable_address_response *) response;
 };
 
@@ -600,13 +600,13 @@ struct limine_executable_address_request {
 #define LIMINE_DTB_REQUEST_ID { LIMINE_COMMON_MAGIC, 0xb40ddb48fb54bac7, 0x545081493f81ffb7 }
 
 struct limine_dtb_response {
-    uint64_t revision;
+    uint64 revision;
     LIMINE_PTR(void *) dtb_ptr;
 };
 
 struct limine_dtb_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_dtb_response *) response;
 };
 
@@ -615,13 +615,13 @@ struct limine_dtb_request {
 #define LIMINE_RISCV_BSP_HARTID_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x1369359f025525f9, 0x2ff2a56178391bb6 }
 
 struct limine_riscv_bsp_hartid_response {
-    uint64_t revision;
-    uint64_t bsp_hartid;
+    uint64 revision;
+    uint64 bsp_hartid;
 };
 
 struct limine_riscv_bsp_hartid_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_riscv_bsp_hartid_response *) response;
 };
 
@@ -630,27 +630,27 @@ struct limine_riscv_bsp_hartid_request {
 #define LIMINE_BOOTLOADER_PERFORMANCE_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x6b50ad9bf36d13ad, 0xdc4c7e88fc759e17 }
 
 struct limine_bootloader_performance_response {
-    uint64_t revision;
-    uint64_t reset_usec;
-    uint64_t init_usec;
-    uint64_t exec_usec;
+    uint64 revision;
+    uint64 reset_usec;
+    uint64 init_usec;
+    uint64 exec_usec;
 };
 
 struct limine_bootloader_performance_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_bootloader_performance_response *) response;
 };
 
 #define LIMINE_X86_64_KEEP_IOMMU_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x8ebaabe51f490179, 0x2aa86a59ffb4ab0f }
 
 struct limine_x86_64_keep_iommu_response {
-    uint64_t revision;
+    uint64 revision;
 };
 
 struct limine_x86_64_keep_iommu_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_x86_64_keep_iommu_response *) response;
 };
 
@@ -659,13 +659,13 @@ struct limine_x86_64_keep_iommu_request {
 #define LIMINE_TSC_FREQUENCY_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x10f2ee1d87d195e4, 0xf747a2b78f6ddb31 }
 
 struct limine_tsc_frequency_response {
-    uint64_t revision;
-    uint64_t frequency;
+    uint64 revision;
+    uint64 frequency;
 };
 
 struct limine_tsc_frequency_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_tsc_frequency_response *) response;
 };
 
@@ -674,16 +674,16 @@ struct limine_tsc_frequency_request {
 #define LIMINE_ENTROPY_REQUEST_ID { LIMINE_COMMON_MAGIC, 0x65ea80255d5682c5, 0x9117240723f493eb }
 
 struct limine_entropy_response {
-    uint64_t revision;
-    uint64_t value_count;
-    LIMINE_PTR(uint64_t *) values;
+    uint64 revision;
+    uint64 value_count;
+    LIMINE_PTR(uint64 *) values;
 };
 
 struct limine_entropy_request {
-    uint64_t id[4];
-    uint64_t revision;
+    uint64 id[4];
+    uint64 revision;
     LIMINE_PTR(struct limine_entropy_response *) response;
-    uint64_t value_count;
+    uint64 value_count;
 };
 
 #ifdef __cplusplus

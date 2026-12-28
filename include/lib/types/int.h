@@ -1,12 +1,14 @@
 #ifndef INT_H
 #define INT_H
 
-#include <stdint.h>
+typedef unsigned char uint8;
+typedef unsigned short uint16;
+typedef unsigned int uint32;
+typedef unsigned long uint64;
 
-/* I find it really annoying to type of _t everytime I have to use ints. */
-typedef uint8_t  uint8;
-typedef uint16_t uint16;
-typedef uint32_t uint32;
-typedef uint64_t uint64;
+typedef char int8;
+typedef short int16;
+typedef int int32;
+typedef long int64;
 
 #endif

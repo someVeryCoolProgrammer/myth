@@ -1,7 +1,6 @@
 #include <stddef.h>
 
 #include <drivers/fb.h>
-#include <lib/types/int.h>
 #include <logging/print.h>
 
 #include "glyph.h"

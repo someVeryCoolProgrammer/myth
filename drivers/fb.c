@@ -10,7 +10,7 @@ fb_channel(uint8 value, uint8 mask_size, uint8 mask_shift)
 	/* Scale 8-bit colours into the framebuffer given by limine
 	 * and move it into the pixel. */
 
-	uint64_t max = ((uint64)1 << mask_size) - 1;
+	uint64 max = ((uint64)1 << mask_size) - 1;
 	return (uint32)((value * max / 255) << mask_shift);
 }
 

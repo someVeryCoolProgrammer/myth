@@ -1,7 +1,7 @@
 ---
 name: Feature Request  
 about: Request A Feature.
-title: "[FEATURE]"
+title: ''
 labels: ''
 assignees: ''
 ---

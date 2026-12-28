@@ -1,6 +1,8 @@
 #ifndef GLYPH_H
 #define GLYPH_H
 
+#include <lib/types/int.h>
+
 struct glyphs {
 	const volatile uint8 *character_table[128];
 
