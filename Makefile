@@ -8,26 +8,27 @@ NASMFLAGS := -f elf64
 
 CPPFLAGS := -Iinclude
 CFLAGS := -std=gnu23 -nostdlib -mcmodel=kernel
-WARNINGS := -Wall -Wextra -Wpedantic -Wconversion -Wshadow -ffreestanding
+WARNINGS := -Wall -Wextra -Wpedantic -Wshadow -ffreestanding
 
 BIN_DIR := bin
 
-SRC_C := $(shell find . -type f -name "*.c" -not -path "./$(BIN_DIR)/*" -not -path "./limine-binary/*") 
+SRC_C := $(shell find . -type f -name "*.c" -not -path "./bin/*" -not -path "./limine-binary/*") 
 OBJ_C := $(patsubst ./%.c,$(BIN_DIR)/obj/%.o,$(SRC_C))
 
-SRC_ASM := $(shell find . -type f -name "*.asm" -not -path "./$(BIN_DIR)/*" -not -path "./limine-binary/*") 
+SRC_ASM := $(shell find . -type f -name "*.asm" -not -path "./bin/*" -not -path "./limine-binary/*") 
 OBJ_ASM := $(patsubst ./%.asm,$(BIN_DIR)/obj/%.o,$(SRC_ASM))
 
 OBJ := $(OBJ_C) $(OBJ_ASM)
 
 MYTH := bin/myth.elf
 
-.PHONY: all kernel clean run iso format help
+.PHONY: all clean format build iso run help
 
-all: clean format kernel iso run 
+all: clean format build iso run 
 
-kernel: $(KERNEL)
-$(BIN_DIR)/obj/%.o: %.c
+build: $(MYTH)
+$(BIN_DIR)/obj/%.o: %.c 
+	@mkdir -p bin/obj
 	@mkdir -p $(@D)
 	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $< -o $@
 
@@ -35,7 +36,7 @@ $(BIN_DIR)/obj/%.o: %.asm
 	@mkdir -p $(@D)
 	@$(NASM) $(NASMFLAGS) $< -o $@
 
-$(MYTH): $(OBJ) linker.lds
+$(MYTH): $(OBJ)
 	@$(LD) -T linker.lds $(OBJ) -o $@
 
 run:
@@ -68,9 +69,9 @@ format:
 	@find . -type f -name "*.c" -name "*.h" -exec clang-format -i {} +
 
 help:
-	@echo "all:      Combine all commands into one.	Usage: make"
-	@echo "kernel:	  Compile myth's kernel			Usage: make kernel"	
-	@echo "run:      Run myth.				Usage: make run"
-	@echo "clean:    Remove build files.			Usage: make clean"
-	@echo "iso:      Create myth iso image.		Usage: make iso" 
-	@echo "format:	  Format myth's code.			Usage: make format"
+	@echo "all:      	Build, and format myth's kernel.	Usage: make"
+	@echo "build:		Compile myth's kernel.			Usage: make compile"	
+	@echo "run:      	Run myth.				Usage: make run"
+	@echo "clean:    	Remove build files.			Usage: make clean"
+	@echo "iso:      	Create myth iso image.			Usage: make iso" 
+	@echo "format:	  	Format myth's code.			Usage: make format"
