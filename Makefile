@@ -7,8 +7,8 @@ NASM := nasm
 NASMFLAGS := -f elf64
 
 CPPFLAGS := -Iinclude
-CFLAGS := -std=gnu23 -nostdlib -mcmodel=kernel
-WARNINGS := -Wall -Wextra -Wpedantic -Wshadow -ffreestanding
+CFLAGS := -std=gnu23 -nostdlib -mcmodel=kernel -ffreestanding
+WARNINGS := -Wall -Wextra -Wpedantic -Wshadow
 
 BIN_DIR := bin
 

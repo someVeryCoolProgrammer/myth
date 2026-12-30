@@ -1,8 +1,7 @@
 #include <stddef.h>
 
-#include <drivers/fb.h>
-#include <logging/print.h>
-
+#include "../drivers/fb.h"
+#include "print.h"
 #include "glyph.h"
 
 #define CHAR_WIDTH 8

@@ -2,7 +2,7 @@
 #include <stdnoreturn.h>
 
 #include <bootloader/limine.h>
-#include <drivers/fb.h>
+#include "../drivers/fb.h"
 #include "../arch/x86_64/gdt.h"
 #include <lib/types/int.h>
 #include <logging/print.h>
@@ -61,32 +61,25 @@ kernel_main(void)
 	if (!LIMINE_BASE_REVISION_SUPPORTED(limine_base_revision)) {
 		halt();
 	}
-
 	if (limine_fb_request.response == NULL ||
 	    limine_fb_request.response->framebuffer_count < 1) {
 		halt();
 	}
-
 	static const char *welcome_message = "Welcome to myth OS!\n";
-
 	for (size_t i = 0; i < limine_fb_request.response->framebuffer_count;
 	     i++) {
 		struct limine_framebuffer *limine_fb =
 		    limine_fb_request.response->framebuffers[i];
-
 		if (limine_fb->memory_model != LIMINE_FRAMEBUFFER_RGB ||
 		    limine_fb->bpp != 32) {
 			halt();
 		}
 		draw_screen(limine_fb, 0, 0, 0);
-
 		if (write_string(limine_fb, 540, 50, welcome_message, 255, 255,
 				 255) == 1) {
 			halt();
 		}
 	}
-	
 	init_gdt();
-
 	halt();
 }
