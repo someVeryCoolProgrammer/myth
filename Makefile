@@ -5,7 +5,6 @@ LD := $(TARGET)-ld
 
 NASM := nasm
 NASMFLAGS := -f elf64
-
 CPPFLAGS := -Iinclude
 CFLAGS := -std=gnu23 -nostdlib -mcmodel=kernel -ffreestanding
 WARNINGS := -Wall -Wextra -Wpedantic -Wshadow
@@ -40,11 +39,11 @@ $(MYTH): $(OBJ)
 	@$(LD) -T linker.lds $(OBJ) -o $@
 
 run:
-	@qemu-system-x86_64 -drive file=myth.iso,format=raw
-	
+	@qemu-system-x86_64 \
+		-cdrom myth.iso \
+
 clean:
 	@rm -rf limine-binary/ iso_root/ *.gz *.iso $(BIN_DIR)/*
-
 iso:
 	@curl -fL -o limine-binary.tar.gz https://github.com/Limine-Bootloader/Limine/releases/latest/download/limine-binary.tar.gz
 	@gunzip < limine-binary.tar.gz | tar -xf -

@@ -5,7 +5,8 @@
 #include "../drivers/fb.h"
 #include "../arch/x86_64/gdt.h"
 #include <lib/types/int.h>
-#include <logging/print.h>
+#include "../lib/logging/print.h"
+#include "../drivers/serial.h"
 
 __attribute__((used, section(".limine_requests"))) static volatile uint64
     limine_base_revision[] = LIMINE_BASE_REVISION(6);
@@ -31,8 +32,9 @@ __attribute__((
 static noreturn void
 halt(void)
 {
+	asm volatile("cli");
 	for (;;) {
-		asm("hlt");
+		asm volatile("hlt");
 	}
 }
 
@@ -75,10 +77,15 @@ kernel_main(void)
 			halt();
 		}
 		draw_screen(limine_fb, 0, 0, 0);
-		if (write_string(limine_fb, 540, 50, welcome_message, 255, 255,
+		if(write_string(limine_fb, 540, 30, welcome_message, 255, 255,
 				 255) == 1) {
-			halt();
-		}
+			//halt();
+		}	 
+	}
+	if(init_serial() == 1) {
+		halt();
+	} else {
+		write_char_serial('B');
 	}
 	init_gdt();
 	halt();
