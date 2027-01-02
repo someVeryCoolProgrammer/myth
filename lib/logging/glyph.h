@@ -5,11 +5,8 @@
 
 struct glyphs {
 	const volatile uint8 *character_table[128];
-
 	const volatile uint8 new_line[8];
-
 	const volatile uint8 space[8];
-
 	const volatile uint8 a[8];
 	const volatile uint8 b[8];
 	const volatile uint8 c[8];
@@ -36,7 +33,6 @@ struct glyphs {
 	const volatile uint8 x[8];
 	const volatile uint8 y[8];
 	const volatile uint8 z[8];
-
 	const volatile uint8 A[8];
 	const volatile uint8 B[8];
 	const volatile uint8 C[8];
@@ -63,7 +59,6 @@ struct glyphs {
 	const volatile uint8 X[8];
 	const volatile uint8 Y[8];
 	const volatile uint8 Z[8];
-
 	const volatile uint8 zero[8];
 	const volatile uint8 one[8];
 	const volatile uint8 two[8];
@@ -74,7 +69,6 @@ struct glyphs {
 	const volatile uint8 seven[8];
 	const volatile uint8 eight[8];
 	const volatile uint8 nine[8];
-
 	const volatile uint8 exclamation[8];
 	const volatile uint8 quotation_mark[8];
 	const volatile uint8 number_sign[8];

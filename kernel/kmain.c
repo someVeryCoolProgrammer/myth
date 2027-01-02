@@ -67,7 +67,7 @@ kernel_main(void)
 	    limine_fb_request.response->framebuffer_count < 1) {
 		halt();
 	}
-	static const char *welcome_message = "Welcome to myth OS!\n";
+	static const char *welcome_message = "Welcome to myth OS!";
 	for (size_t i = 0; i < limine_fb_request.response->framebuffer_count;
 	     i++) {
 		struct limine_framebuffer *limine_fb =
@@ -79,13 +79,11 @@ kernel_main(void)
 		draw_screen(limine_fb, 0, 0, 0);
 		if(write_string(limine_fb, 540, 30, welcome_message, 255, 255,
 				 255) == 1) {
-			//halt();
-		}	 
+			write_string_serial("write_string function returned one.\n");	
+		}
 	}
 	if(init_serial() == 1) {
 		halt();
-	} else {
-		write_char_serial('B');
 	}
 	init_gdt();
 	halt();

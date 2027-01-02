@@ -45,8 +45,21 @@ is_transmit_empty(void)
 }
 
 void
-write_char_serial(char c)
+write_char_serial(const char charcter)
 {
 	while(is_transmit_empty() == 0);
-	out_byte(COM1_PORT, c);
+	out_byte(COM1_PORT, charcter);
+}
+
+void
+write_string_serial(const char *string)
+{
+	static uint8 i = 0;	
+	while(*string) {	
+		if(string[i] == '\n') {
+			break;
+		}
+		write_char_serial(string[i]);
+		i++;	
+	}
 }
